@@ -1,0 +1,24 @@
+services:
+  vps-agent:
+    image: python:3.11-slim
+    container_name: tcc-mt5-vps-agent
+    restart: unless-stopped
+    environment:
+      TCC_BACKEND_URL: ${TCC_BACKEND_URL}
+      TCC_AGENT_TOKEN: ${TCC_AGENT_TOKEN}
+      TCC_POLL_SECONDS: "2.0"
+    volumes:
+      - ../vps:/app
+    working_dir: /app
+    command: sh -c "pip install --no-cache-dir requests MetaTrader5 && python vps_agent.py"
+
+  redis-coordinator:
+    image: redis:7-alpine
+    container_name: tcc-mt5-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:

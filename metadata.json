@@ -1,0 +1,6 @@
+{
+  "name": "Trade Command Center MT5",
+  "description": "Plataforma integral de gestión multicuenta MetaTrader 5, Trade Copier, Risk Management Engine, Execution Manager PC/VPS, Analytics y AI Trading Analyst.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
